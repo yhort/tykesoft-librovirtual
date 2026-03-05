@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tykesoft: El Estándar Digital en Atención al Consumidor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #0f172a; }
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 350px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container { height: 400px; }
+}
+.stat-card {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: white;
+}
+.risk-card {
+    background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+    color: white;
+}
+.feature-box {
+    border-left: 4px solid #2563eb;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .chart-container {
+    height: 400px !important;
+  }
+
+  nav {
+    position: relative;
+  }
+}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Palette: Brilliant Blues & Alert Orange (Primary: #2563eb, Secondary: #0ea5e9, Alert: #ef4444) -->
+<!-- Plan: 
+1. Header & Hook: Set the corporate retail context.
+2. Comparison (Radar): Physical vs Digital risk/efficiency.
+3. Dashboard Analytics (Doughnut & Line): Show data extraction capabilities.
+4. Scalability (Bar): Multisite capacity for franchises.
+5. Pricing & Features: Close the sale with compliance and SLA details. -->
+<!-- Chart Choices:
+- Radar Chart -> Compare Physical vs Digital across multiple operational dimensions (Visibility, Risk, etc.). Best for scoring comparisons. (Chart.js) -> NO SVG.
+- Doughnut Chart -> Reclamos vs Quejas (60/40 split from source). Best for simple proportions. (Chart.js) -> NO SVG.
+- Line Chart -> Incident trends over time. Shows the analytical power of the dashboard. (Chart.js) -> NO SVG.
+- Bar Chart -> Scalability. Compares a single store baseline with the Tykesoft 10-store capacity. (Chart.js) -> NO SVG. -->
+<!-- NO MERMAID JS NOR SVG WERE USED ANYWHERE IN THIS OUTPUT. -->
+
+<nav class="bg-slate-900 text-white p-4 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="font-bold text-xl tracking-wider">TYKESOFT<span class="text-sky-400">.</span></div>
+        <div class="text-sm hidden md:block">Soluciones Corporativas Retail</div>
+    </div>
+</nav>
+
+<header class="bg-white py-16 px-4 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-block bg-sky-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold mb-4 border border-sky-200">Cumplimiento INDECOPI</div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">Potencia tu Retail: De la Obligación Legal a la <span class="text-blue-600">Inteligencia de Negocios</span></h1>
+        <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">Para las grandes corporaciones, el Libro de Reclamaciones no debe ser un cuaderno guardado en un mostrador. Tykesoft digitaliza esta exigencia, eliminando riesgos operativos y centralizando el control de todas tus sedes en tiempo real.</p>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-12 space-y-20">
+
+    <section>
+        <div class="mb-10 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">📉 El Riesgo del Libro Físico vs. La Eficiencia Tykesoft</h2>
+            <p class="text-lg text-slate-600">En el sector Retail, el tiempo y la precisión son dinero. El sistema tradicional representa una vulnerabilidad operativa, mientras que nuestra solución digital ofrece control absoluto y blindaje contra sanciones.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="chart-container">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+            <div class="space-y-6">
+                <p class="text-slate-700 leading-relaxed">El gráfico radial ilustra la superioridad del sistema Tykesoft. Un libro físico (línea roja) carece de visibilidad centralizada y presenta un alto riesgo legal por pérdida de información. Tykesoft (línea azul) expande sus capacidades al máximo, automatizando la gestión y proporcionando análisis estratégico instantáneo.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="risk-card p-4 rounded-xl shadow-md">
+                        <div class="font-bold text-lg mb-1">Libro Físico</div>
+                        <ul class="text-sm space-y-1 opacity-90">
+                            <li>• Visibilidad ciega</li>
+                            <li>• Alto riesgo de pérdida</li>
+                            <li>• Gestión 100% manual</li>
+                            <li>• Propensión a multas</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card p-4 rounded-xl shadow-md">
+                        <div class="font-bold text-lg mb-1">Tykesoft Digital</div>
+                        <ul class="text-sm space-y-1 opacity-90">
+                            <li>• Control multisede</li>
+                            <li>• Cero pérdida (Cloud)</li>
+                            <li>• Alertas automáticas</li>
+                            <li>• Trazabilidad total</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-200">
+        <div class="mb-10 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">📊 Dashboard Corporativo: Análisis de Incidencias</h2>
+            <p class="text-lg text-slate-600">Transformamos los reclamos en datos procesables. Visualiza la distribución de las inconformidades de tus clientes y la eficacia de tu equipo de respuesta en tiempo real.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="flex flex-col items-center">
+                <h3 class="text-xl font-semibold mb-2 text-center text-slate-700">Distribución: Quejas vs Reclamos</h3>
+                <div class="chart-container">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+                <p class="text-sm text-slate-500 mt-4 text-center max-w-md">Clasificación automática de incidencias. En este escenario típico, los reclamos (exigencias sobre el producto/servicio) superan a las quejas (malestar en la atención).</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <h3 class="text-xl font-semibold mb-2 text-center text-slate-700">Tendencia de Resolución Mensual</h3>
+                <div class="chart-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <p class="text-sm text-slate-500 mt-4 text-center max-w-md">Monitoreo de la eficiencia. Observa cómo la implementación del panel administrador Tykesoft acelera el cierre de casos y reduce los tiempos de espera del cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="mb-10 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">🏢 Escalabilidad para Franquicias y Cadenas</h2>
+            <p class="text-lg text-slate-600">Diseñado para crecer con tu negocio. A diferencia de las soluciones locales, Tykesoft permite una administración unificada sin importar cuántas sucursales inaugures.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 feature-box">
+                    <div class="text-3xl mb-2">🌐</div>
+                    <h4 class="font-bold text-slate-800 text-lg">Gestión Unificada</h4>
+                    <p class="text-slate-600 text-sm">Administra hasta 10 establecimientos comerciales y sus respectivos libros desde un solo panel de control central. Ideal para gerencias de operaciones regionales.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 feature-box">
+                    <div class="text-3xl mb-2">👥</div>
+                    <h4 class="font-bold text-slate-800 text-lg">Equipos Colaborativos</h4>
+                    <p class="text-slate-600 text-sm">Integra hasta 10 usuarios adicionales. Permite que el área legal, atención al cliente y gerentes de tienda colaboren en la resolución de cada ticket.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 feature-box">
+                    <div class="text-3xl mb-2">📑</div>
+                    <h4 class="font-bold text-slate-800 text-lg">Reportes SIREC</h4>
+                    <p class="text-slate-600 text-sm">Generación automática de archivos estructurados listos para presentar ante las autoridades (INDECOPI), eliminando horas de trabajo manual y errores de digitación.</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-slate-900 text-white p-8 md:p-12 rounded-2xl shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">🛡️ Blindaje Normativo y Ciberseguridad</h2>
+                <p class="text-slate-300 mb-6 leading-relaxed">Nuestra plataforma está diseñada arquitectónicamente para proteger la reputación de tu marca y la privacidad de tus consumidores, cumpliendo con los estándares corporativos más exigentes.</p>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-sky-400 mr-3 text-xl">✓</span>
+                        <div>
+                            <strong class="block text-white">Validación Estricta</strong>
+                            <span class="text-sm text-slate-400">Registro con DNI/RUC para evitar ingresos falsos o anónimos malintencionados.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-sky-400 mr-3 text-xl">✓</span>
+                        <div>
+                            <strong class="block text-white">Trazabilidad Niubiz</strong>
+                            <span class="text-sm text-slate-400">Integración de comprobantes de pago electrónicos para validar transacciones reales.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-sky-400 mr-3 text-xl">✓</span>
+                        <div>
+                            <strong class="block text-white">Hosting y Respaldos</strong>
+                            <span class="text-sm text-slate-400">Información encriptada, disponible 24/7 en la nube, con copias de seguridad automáticas.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-slate-800 p-8 rounded-xl text-center border border-slate-700">
+                <div class="text-sky-400 font-bold tracking-widest text-sm mb-2">PLAN CORPORATIVO ANUAL</div>
+                <div class="text-5xl font-extrabold text-white mb-2">S/ 1,200</div>
+                <div class="text-slate-400 text-sm mb-8">Facturación única anual. Todo incluido.</div>
+                
+                <div class="space-y-3 text-left bg-slate-900 p-4 rounded-lg mb-8">
+                    <div class="text-sm text-slate-300">• Personalización: Logo corporativo y correos.</div>
+                    <div class="text-sm text-slate-300">• Integración: API para CRM/ERP y SSO.</div>
+                    <div class="text-sm text-slate-300">• SLA: Soporte técnico por contrato.</div>
+                </div>
+                
+                <a href="mailto:info@tykesoft.com" class="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-full transition duration-300 w-full">Solicitar Activación</a>
+                <p class="text-slate-400 text-xs mt-4">Consultas directas: WhatsApp 912 632 755</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-950 text-slate-500 py-8 text-center text-sm border-t border-slate-800 mt-12">
+    <p>&copy; 2026 Tykesoft Soluciones Tecnológicas. Plataforma alineada a normativas de INDECOPI.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+    Chart.defaults.color = '#64748b';
+
+    const tooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    const ctxRadar = document.getElementById('comparisonChart').getContext('2d');
+    new Chart(ctxRadar, {
+        type: 'radar',
+        data: {
+            labels: [
+                ['Visibilidad', 'y Acceso'], 
+                ['Seguridad', 'Legal'], 
+                ['Eficiencia', 'de Gestión'], 
+                ['Capacidad', 'de Análisis'], 
+                ['Prevención', 'de Multas']
+            ],
+            datasets: [{
+                label: 'Tykesoft Digital',
+                data: [5, 5, 5, 5, 5],
+                backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                borderColor: 'rgba(37, 99, 235, 1)',
+                pointBackgroundColor: 'rgba(37, 99, 235, 1)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgba(37, 99, 235, 1)',
+                borderWidth: 2
+            }, {
+                label: 'Libro Físico',
+                data: [1, 2, 1, 0, 1],
+                backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                borderColor: 'rgba(239, 68, 68, 1)',
+                pointBackgroundColor: 'rgba(239, 68, 68, 1)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgba(239, 68, 68, 1)',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { r: { min: 0, max: 5, ticks: { stepSize: 1, display: false } } },
+            plugins: { tooltip: tooltipConfig, legend: { position: 'bottom' } }
+        }
+    });
+
+    const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+    new Chart(ctxDoughnut, {
+        type: 'doughnut',
+        data: {
+            labels: ['Reclamos (Bienes/Servicios)', 'Quejas (Atención)'],
+            datasets: [{
+                data: [6, 4],
+                backgroundColor: ['#2563eb', '#0ea5e9'],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: { tooltip: tooltipConfig, legend: { position: 'bottom' } }
+        }
+    });
+
+    const ctxLine = document.getElementById('lineChart').getContext('2d');
+    new Chart(ctxLine, {
+        type: 'line',
+        data: {
+            labels: ['Enero', 'Febrero', 'Marzo'],
+            datasets: [{
+                label: 'Casos Pendientes',
+                data: [12, 6, 2],
+                fill: true,
+                backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                borderColor: '#0ea5e9',
+                tension: 0.4,
+                borderWidth: 3,
+                pointBackgroundColor: '#0ea5e9',
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+            },
+            plugins: { tooltip: tooltipConfig, legend: { display: false } }
+        }
+    });
+
+    const ctxBar = document.getElementById('barChart').getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: [['Sistema', 'Tradicional'], ['Tykesoft', 'Corporativo']],
+            datasets: [
+                {
+                    label: 'Establecimientos Gestionados',
+                    data: [1, 10],
+                    backgroundColor: '#2563eb',
+                    borderRadius: 4
+                },
+                {
+                    label: 'Usuarios Administradores',
+                    data: [1, 10],
+                    backgroundColor: '#0ea5e9',
+                    borderRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+            },
+            plugins: { tooltip: tooltipConfig, legend: { position: 'bottom' } }
+        }
+    });
+});
+</script>
+</body>
+</html>
